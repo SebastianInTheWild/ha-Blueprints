@@ -1,0 +1,1029 @@
+blueprint:
+  name: HmIP-WRC6-230 – Taster mit LED-Statusanzeige
+  description: >-
+    Legt für jede der 6 Tasten des Homematic IP Wandtasters HmIP-WRC6-230 fest,
+    was beim Drücken passiert und wie die LED dieser Taste leuchtet.
+
+
+    Benötigt die Integration Homematic IP Local (HCU),
+    https://github.com/Ediminator/homematicip-hcu. Wichtig: Die HCU meldet einen
+    Tastendruck nur dann an Home Assistant, wenn die Taste in der Homematic IP App
+    als Auslöser einer Automatisierung verwendet wird. Lege dort für jede Taste
+    eine an (kurz und lang), notfalls mit einer Aktion ohne Wirkung.
+
+
+    Wird die Automation von Hand ausgeführt, gleicht sie alle LEDs neu ab.
+  domain: automation
+  author: SebastianInTheWild
+  source_url: https://github.com/SebastianInTheWild/ha-Blueprints/blob/main/blueprints/automation/homematic/hmip_wrc6_230.yaml
+  homeassistant:
+    min_version: "2026.8.0"
+  input:
+    remote:
+      name: Wandtaster
+      description: Der HmIP-WRC6-230, dessen Tasten belegt werden.
+      selector:
+        device:
+          filter:
+            - integration: hcu_integration
+    button_1:
+      name: Taste 1 – oben links
+      icon: mdi:numeric-1-box-outline
+      collapsed: true
+      input:
+        action_1_short:
+          name: Kurz drücken
+          description: Einmal pro kurzem Tastendruck.
+          default: []
+          selector:
+            action: {}
+        led_1:
+          name: LED dieser Taste
+          description: Licht-Entität der LED. Leer lassen, wenn die LED nicht gesteuert werden soll.
+          default: []
+          selector:
+            entity:
+              filter:
+                - integration: hcu_integration
+                  domain: light
+        status_1:
+          name: LED zeigt Zustand von
+          description: Optional. Die LED folgt dann diesen Entitäten (aktiv, sobald eine aktiv ist). Leer = die LED reagiert auf den Klick.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [light, switch, input_boolean, binary_sensor, cover, fan, lock, media_player, climate]
+        color_1_active:
+          name: LED-Farbe nach Klick / wenn aktiv
+          default: "green"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_1_active:
+          name: Helligkeit dieser Farbe
+          default: 50
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        color_1_inactive:
+          name: LED-Farbe in Ruhe / wenn inaktiv
+          default: "off"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_1_inactive:
+          name: Helligkeit dieser Farbe
+          default: 10
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        duration_1:
+          name: LED-Dauer nach Klick
+          description: Gilt nur ohne Zustands-Entität. Danach wechselt die LED zurück in die Ruhefarbe. 0 = Farbe bleibt.
+          default: 3
+          selector:
+            number:
+              min: 0
+              max: 60
+              unit_of_measurement: "s"
+              mode: slider
+        action_1_long:
+          name: Lang drücken
+          description: Einmal, sobald ein langer Tastendruck erkannt wird.
+          default: []
+          selector:
+            action: {}
+        action_1_hold:
+          name: Gedrückt halten (wiederholt)
+          description: Läuft wiederholt, solange die Taste gehalten wird, z. B. zum Dimmen in kleinen Schritten.
+          default: []
+          selector:
+            action: {}
+        action_1_release:
+          name: Loslassen nach langem Druck
+          description: Einmal beim Loslassen nach einem langen Tastendruck.
+          default: []
+          selector:
+            action: {}
+    button_2:
+      name: Taste 2 – oben rechts
+      icon: mdi:numeric-2-box-outline
+      collapsed: true
+      input:
+        action_2_short:
+          name: Kurz drücken
+          description: Einmal pro kurzem Tastendruck.
+          default: []
+          selector:
+            action: {}
+        led_2:
+          name: LED dieser Taste
+          description: Licht-Entität der LED. Leer lassen, wenn die LED nicht gesteuert werden soll.
+          default: []
+          selector:
+            entity:
+              filter:
+                - integration: hcu_integration
+                  domain: light
+        status_2:
+          name: LED zeigt Zustand von
+          description: Optional. Die LED folgt dann diesen Entitäten (aktiv, sobald eine aktiv ist). Leer = die LED reagiert auf den Klick.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [light, switch, input_boolean, binary_sensor, cover, fan, lock, media_player, climate]
+        color_2_active:
+          name: LED-Farbe nach Klick / wenn aktiv
+          default: "green"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_2_active:
+          name: Helligkeit dieser Farbe
+          default: 50
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        color_2_inactive:
+          name: LED-Farbe in Ruhe / wenn inaktiv
+          default: "off"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_2_inactive:
+          name: Helligkeit dieser Farbe
+          default: 10
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        duration_2:
+          name: LED-Dauer nach Klick
+          description: Gilt nur ohne Zustands-Entität. Danach wechselt die LED zurück in die Ruhefarbe. 0 = Farbe bleibt.
+          default: 3
+          selector:
+            number:
+              min: 0
+              max: 60
+              unit_of_measurement: "s"
+              mode: slider
+        action_2_long:
+          name: Lang drücken
+          description: Einmal, sobald ein langer Tastendruck erkannt wird.
+          default: []
+          selector:
+            action: {}
+        action_2_hold:
+          name: Gedrückt halten (wiederholt)
+          description: Läuft wiederholt, solange die Taste gehalten wird, z. B. zum Dimmen in kleinen Schritten.
+          default: []
+          selector:
+            action: {}
+        action_2_release:
+          name: Loslassen nach langem Druck
+          description: Einmal beim Loslassen nach einem langen Tastendruck.
+          default: []
+          selector:
+            action: {}
+    button_3:
+      name: Taste 3 – Mitte links
+      icon: mdi:numeric-3-box-outline
+      collapsed: true
+      input:
+        action_3_short:
+          name: Kurz drücken
+          description: Einmal pro kurzem Tastendruck.
+          default: []
+          selector:
+            action: {}
+        led_3:
+          name: LED dieser Taste
+          description: Licht-Entität der LED. Leer lassen, wenn die LED nicht gesteuert werden soll.
+          default: []
+          selector:
+            entity:
+              filter:
+                - integration: hcu_integration
+                  domain: light
+        status_3:
+          name: LED zeigt Zustand von
+          description: Optional. Die LED folgt dann diesen Entitäten (aktiv, sobald eine aktiv ist). Leer = die LED reagiert auf den Klick.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [light, switch, input_boolean, binary_sensor, cover, fan, lock, media_player, climate]
+        color_3_active:
+          name: LED-Farbe nach Klick / wenn aktiv
+          default: "green"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_3_active:
+          name: Helligkeit dieser Farbe
+          default: 50
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        color_3_inactive:
+          name: LED-Farbe in Ruhe / wenn inaktiv
+          default: "off"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_3_inactive:
+          name: Helligkeit dieser Farbe
+          default: 10
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        duration_3:
+          name: LED-Dauer nach Klick
+          description: Gilt nur ohne Zustands-Entität. Danach wechselt die LED zurück in die Ruhefarbe. 0 = Farbe bleibt.
+          default: 3
+          selector:
+            number:
+              min: 0
+              max: 60
+              unit_of_measurement: "s"
+              mode: slider
+        action_3_long:
+          name: Lang drücken
+          description: Einmal, sobald ein langer Tastendruck erkannt wird.
+          default: []
+          selector:
+            action: {}
+        action_3_hold:
+          name: Gedrückt halten (wiederholt)
+          description: Läuft wiederholt, solange die Taste gehalten wird, z. B. zum Dimmen in kleinen Schritten.
+          default: []
+          selector:
+            action: {}
+        action_3_release:
+          name: Loslassen nach langem Druck
+          description: Einmal beim Loslassen nach einem langen Tastendruck.
+          default: []
+          selector:
+            action: {}
+    button_4:
+      name: Taste 4 – Mitte rechts
+      icon: mdi:numeric-4-box-outline
+      collapsed: true
+      input:
+        action_4_short:
+          name: Kurz drücken
+          description: Einmal pro kurzem Tastendruck.
+          default: []
+          selector:
+            action: {}
+        led_4:
+          name: LED dieser Taste
+          description: Licht-Entität der LED. Leer lassen, wenn die LED nicht gesteuert werden soll.
+          default: []
+          selector:
+            entity:
+              filter:
+                - integration: hcu_integration
+                  domain: light
+        status_4:
+          name: LED zeigt Zustand von
+          description: Optional. Die LED folgt dann diesen Entitäten (aktiv, sobald eine aktiv ist). Leer = die LED reagiert auf den Klick.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [light, switch, input_boolean, binary_sensor, cover, fan, lock, media_player, climate]
+        color_4_active:
+          name: LED-Farbe nach Klick / wenn aktiv
+          default: "green"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_4_active:
+          name: Helligkeit dieser Farbe
+          default: 50
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        color_4_inactive:
+          name: LED-Farbe in Ruhe / wenn inaktiv
+          default: "off"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_4_inactive:
+          name: Helligkeit dieser Farbe
+          default: 10
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        duration_4:
+          name: LED-Dauer nach Klick
+          description: Gilt nur ohne Zustands-Entität. Danach wechselt die LED zurück in die Ruhefarbe. 0 = Farbe bleibt.
+          default: 3
+          selector:
+            number:
+              min: 0
+              max: 60
+              unit_of_measurement: "s"
+              mode: slider
+        action_4_long:
+          name: Lang drücken
+          description: Einmal, sobald ein langer Tastendruck erkannt wird.
+          default: []
+          selector:
+            action: {}
+        action_4_hold:
+          name: Gedrückt halten (wiederholt)
+          description: Läuft wiederholt, solange die Taste gehalten wird, z. B. zum Dimmen in kleinen Schritten.
+          default: []
+          selector:
+            action: {}
+        action_4_release:
+          name: Loslassen nach langem Druck
+          description: Einmal beim Loslassen nach einem langen Tastendruck.
+          default: []
+          selector:
+            action: {}
+    button_5:
+      name: Taste 5 – unten links
+      icon: mdi:numeric-5-box-outline
+      collapsed: true
+      input:
+        action_5_short:
+          name: Kurz drücken
+          description: Einmal pro kurzem Tastendruck.
+          default: []
+          selector:
+            action: {}
+        led_5:
+          name: LED dieser Taste
+          description: Licht-Entität der LED. Leer lassen, wenn die LED nicht gesteuert werden soll.
+          default: []
+          selector:
+            entity:
+              filter:
+                - integration: hcu_integration
+                  domain: light
+        status_5:
+          name: LED zeigt Zustand von
+          description: Optional. Die LED folgt dann diesen Entitäten (aktiv, sobald eine aktiv ist). Leer = die LED reagiert auf den Klick.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [light, switch, input_boolean, binary_sensor, cover, fan, lock, media_player, climate]
+        color_5_active:
+          name: LED-Farbe nach Klick / wenn aktiv
+          default: "green"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_5_active:
+          name: Helligkeit dieser Farbe
+          default: 50
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        color_5_inactive:
+          name: LED-Farbe in Ruhe / wenn inaktiv
+          default: "off"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_5_inactive:
+          name: Helligkeit dieser Farbe
+          default: 10
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        duration_5:
+          name: LED-Dauer nach Klick
+          description: Gilt nur ohne Zustands-Entität. Danach wechselt die LED zurück in die Ruhefarbe. 0 = Farbe bleibt.
+          default: 3
+          selector:
+            number:
+              min: 0
+              max: 60
+              unit_of_measurement: "s"
+              mode: slider
+        action_5_long:
+          name: Lang drücken
+          description: Einmal, sobald ein langer Tastendruck erkannt wird.
+          default: []
+          selector:
+            action: {}
+        action_5_hold:
+          name: Gedrückt halten (wiederholt)
+          description: Läuft wiederholt, solange die Taste gehalten wird, z. B. zum Dimmen in kleinen Schritten.
+          default: []
+          selector:
+            action: {}
+        action_5_release:
+          name: Loslassen nach langem Druck
+          description: Einmal beim Loslassen nach einem langen Tastendruck.
+          default: []
+          selector:
+            action: {}
+    button_6:
+      name: Taste 6 – unten rechts
+      icon: mdi:numeric-6-box-outline
+      collapsed: true
+      input:
+        action_6_short:
+          name: Kurz drücken
+          description: Einmal pro kurzem Tastendruck.
+          default: []
+          selector:
+            action: {}
+        led_6:
+          name: LED dieser Taste
+          description: Licht-Entität der LED. Leer lassen, wenn die LED nicht gesteuert werden soll.
+          default: []
+          selector:
+            entity:
+              filter:
+                - integration: hcu_integration
+                  domain: light
+        status_6:
+          name: LED zeigt Zustand von
+          description: Optional. Die LED folgt dann diesen Entitäten (aktiv, sobald eine aktiv ist). Leer = die LED reagiert auf den Klick.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [light, switch, input_boolean, binary_sensor, cover, fan, lock, media_player, climate]
+        color_6_active:
+          name: LED-Farbe nach Klick / wenn aktiv
+          default: "green"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_6_active:
+          name: Helligkeit dieser Farbe
+          default: 50
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        color_6_inactive:
+          name: LED-Farbe in Ruhe / wenn inaktiv
+          default: "off"
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Weiß
+                  value: "white"
+                - label: Rot
+                  value: "red"
+                - label: Gelb
+                  value: "yellow"
+                - label: Grün
+                  value: "green"
+                - label: Türkis
+                  value: "turquoise"
+                - label: Blau
+                  value: "blue"
+                - label: Violett
+                  value: "purple"
+                - label: LED aus
+                  value: "off"
+        brightness_6_inactive:
+          name: Helligkeit dieser Farbe
+          default: 10
+          selector:
+            number:
+              min: 1
+              max: 100
+              unit_of_measurement: "%"
+              mode: slider
+        duration_6:
+          name: LED-Dauer nach Klick
+          description: Gilt nur ohne Zustands-Entität. Danach wechselt die LED zurück in die Ruhefarbe. 0 = Farbe bleibt.
+          default: 3
+          selector:
+            number:
+              min: 0
+              max: 60
+              unit_of_measurement: "s"
+              mode: slider
+        action_6_long:
+          name: Lang drücken
+          description: Einmal, sobald ein langer Tastendruck erkannt wird.
+          default: []
+          selector:
+            action: {}
+        action_6_hold:
+          name: Gedrückt halten (wiederholt)
+          description: Läuft wiederholt, solange die Taste gehalten wird, z. B. zum Dimmen in kleinen Schritten.
+          default: []
+          selector:
+            action: {}
+        action_6_release:
+          name: Loslassen nach langem Druck
+          description: Einmal beim Loslassen nach einem langen Tastendruck.
+          default: []
+          selector:
+            action: {}
+
+# Tasten und LEDs laufen unabhängig: eine lange Aktion blockiert keine andere Taste.
+mode: parallel
+max: 20
+
+variables:
+  remote: !input remote
+  leds:
+    - id: led_1
+      light: !input led_1
+      status: !input status_1
+      color_active: !input color_1_active
+      brightness_active: !input brightness_1_active
+      color_inactive: !input color_1_inactive
+      brightness_inactive: !input brightness_1_inactive
+      duration: !input duration_1
+    - id: led_2
+      light: !input led_2
+      status: !input status_2
+      color_active: !input color_2_active
+      brightness_active: !input brightness_2_active
+      color_inactive: !input color_2_inactive
+      brightness_inactive: !input brightness_2_inactive
+      duration: !input duration_2
+    - id: led_3
+      light: !input led_3
+      status: !input status_3
+      color_active: !input color_3_active
+      brightness_active: !input brightness_3_active
+      color_inactive: !input color_3_inactive
+      brightness_inactive: !input brightness_3_inactive
+      duration: !input duration_3
+    - id: led_4
+      light: !input led_4
+      status: !input status_4
+      color_active: !input color_4_active
+      brightness_active: !input brightness_4_active
+      color_inactive: !input color_4_inactive
+      brightness_inactive: !input brightness_4_inactive
+      duration: !input duration_4
+    - id: led_5
+      light: !input led_5
+      status: !input status_5
+      color_active: !input color_5_active
+      brightness_active: !input brightness_5_active
+      color_inactive: !input color_5_inactive
+      brightness_inactive: !input brightness_5_inactive
+      duration: !input duration_5
+    - id: led_6
+      light: !input led_6
+      status: !input status_6
+      color_active: !input color_6_active
+      brightness_active: !input brightness_6_active
+      color_inactive: !input color_6_inactive
+      brightness_inactive: !input brightness_6_inactive
+      duration: !input duration_6
+  # Das Gerät kennt nur diese 7 Farben; die Integration rundet auf die nächste.
+  hs_colors:
+    white: [0, 0]
+    red: [0, 100]
+    yellow: [60, 100]
+    green: [120, 100]
+    turquoise: [180, 100]
+    blue: [240, 100]
+    purple: [300, 100]
+  inactive_states: ["off", closed, locked, idle, standby, paused, unavailable, unknown]
+
+triggers:
+  # Bus-Ereignis statt Event-Entität: Die Integration legt Event-Entitäten nur für
+  # Tasten mit passender Kanalrolle an, sendet dieses Ereignis aber immer.
+  - trigger: event
+    id: button
+    event_type: hcu_integration_event
+  # "to:" ohne Wert: nur echte Zustandswechsel, keine reinen Attributänderungen.
+  - trigger: state
+    id: led_1
+    entity_id: !input status_1
+    to:
+  - trigger: state
+    id: led_2
+    entity_id: !input status_2
+    to:
+  - trigger: state
+    id: led_3
+    entity_id: !input status_3
+    to:
+  - trigger: state
+    id: led_4
+    entity_id: !input status_4
+    to:
+  - trigger: state
+    id: led_5
+    entity_id: !input status_5
+    to:
+  - trigger: state
+    id: led_6
+    entity_id: !input status_6
+    to:
+  # LED nach einem Verbindungsausfall neu setzen.
+  - trigger: state
+    id: led_1
+    entity_id: !input led_1
+    from: unavailable
+  - trigger: state
+    id: led_2
+    entity_id: !input led_2
+    from: unavailable
+  - trigger: state
+    id: led_3
+    entity_id: !input led_3
+    from: unavailable
+  - trigger: state
+    id: led_4
+    entity_id: !input led_4
+    from: unavailable
+  - trigger: state
+    id: led_5
+    entity_id: !input led_5
+    from: unavailable
+  - trigger: state
+    id: led_6
+    entity_id: !input led_6
+    from: unavailable
+  - trigger: homeassistant
+    id: start
+    event: start
+
+# Das Ereignis kommt von allen Tastern der HCU: nur den gewählten durchlassen.
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.id != 'button'
+         or trigger.event.data.device_id in (device_attr(remote, 'identifiers') or []) | map('last') | list }}
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: button
+        sequence:
+          - variables:
+              # Manche Taster melden nur "press" statt "press_short".
+              press: "{{ 'press_short' if trigger.event.data.type == 'press' else trigger.event.data.type }}"
+              channel: "{{ trigger.event.data.subtype | int(-1) }}"
+              led: "{{ leds | selectattr('id', 'eq', 'led_' ~ channel) | first | default({}) }}"
+          # Parallel, damit die LED sofort reagiert und nicht auf die Aktion wartet.
+          - parallel:
+              - choose:
+                  - conditions: "{{ channel == 1 and press == 'press_short' }}"
+                    sequence: !input action_1_short
+                  - conditions: "{{ channel == 1 and press == 'press_long_start' }}"
+                    sequence: !input action_1_long
+                  - conditions: "{{ channel == 1 and press == 'press_long' }}"
+                    sequence: !input action_1_hold
+                  - conditions: "{{ channel == 1 and press == 'press_long_stop' }}"
+                    sequence: !input action_1_release
+                  - conditions: "{{ channel == 2 and press == 'press_short' }}"
+                    sequence: !input action_2_short
+                  - conditions: "{{ channel == 2 and press == 'press_long_start' }}"
+                    sequence: !input action_2_long
+                  - conditions: "{{ channel == 2 and press == 'press_long' }}"
+                    sequence: !input action_2_hold
+                  - conditions: "{{ channel == 2 and press == 'press_long_stop' }}"
+                    sequence: !input action_2_release
+                  - conditions: "{{ channel == 3 and press == 'press_short' }}"
+                    sequence: !input action_3_short
+                  - conditions: "{{ channel == 3 and press == 'press_long_start' }}"
+                    sequence: !input action_3_long
+                  - conditions: "{{ channel == 3 and press == 'press_long' }}"
+                    sequence: !input action_3_hold
+                  - conditions: "{{ channel == 3 and press == 'press_long_stop' }}"
+                    sequence: !input action_3_release
+                  - conditions: "{{ channel == 4 and press == 'press_short' }}"
+                    sequence: !input action_4_short
+                  - conditions: "{{ channel == 4 and press == 'press_long_start' }}"
+                    sequence: !input action_4_long
+                  - conditions: "{{ channel == 4 and press == 'press_long' }}"
+                    sequence: !input action_4_hold
+                  - conditions: "{{ channel == 4 and press == 'press_long_stop' }}"
+                    sequence: !input action_4_release
+                  - conditions: "{{ channel == 5 and press == 'press_short' }}"
+                    sequence: !input action_5_short
+                  - conditions: "{{ channel == 5 and press == 'press_long_start' }}"
+                    sequence: !input action_5_long
+                  - conditions: "{{ channel == 5 and press == 'press_long' }}"
+                    sequence: !input action_5_hold
+                  - conditions: "{{ channel == 5 and press == 'press_long_stop' }}"
+                    sequence: !input action_5_release
+                  - conditions: "{{ channel == 6 and press == 'press_short' }}"
+                    sequence: !input action_6_short
+                  - conditions: "{{ channel == 6 and press == 'press_long_start' }}"
+                    sequence: !input action_6_long
+                  - conditions: "{{ channel == 6 and press == 'press_long' }}"
+                    sequence: !input action_6_hold
+                  - conditions: "{{ channel == 6 and press == 'press_long_stop' }}"
+                    sequence: !input action_6_release
+              - sequence:
+                  # Ohne Zustands-Entität zeigt die LED den Klick selbst an.
+                  - condition: template
+                    value_template: >-
+                      {{ press in ['press_short', 'press_long_stop']
+                         and led.light | default([]) | length > 0 and led.status | length == 0 }}
+                  - if: "{{ led.color_active == 'off' }}"
+                    then:
+                      - action: light.turn_off
+                        target:
+                          entity_id: "{{ led.light }}"
+                    else:
+                      - action: light.turn_on
+                        target:
+                          entity_id: "{{ led.light }}"
+                        data:
+                          hs_color: "{{ hs_colors[led.color_active] }}"
+                          brightness_pct: "{{ led.brightness_active | int }}"
+                  - condition: template
+                    value_template: "{{ led.duration | int > 0 }}"
+                  # Wird die Taste inzwischen erneut gedrückt, setzt der neuere Lauf zurück.
+                  # Vergleich per Template, weil event_data "1" in eine Zahl umwandeln würde.
+                  - variables:
+                      led_end: "{{ as_timestamp(now()) + led.duration | int }}"
+                  - repeat:
+                      sequence:
+                        - wait_for_trigger:
+                            - trigger: event
+                              event_type: hcu_integration_event
+                          timeout:
+                            seconds: "{{ [led_end - as_timestamp(now()), 0] | max }}"
+                      until:
+                        - condition: template
+                          value_template: >-
+                            {{ wait.trigger is none
+                               or (wait.trigger.event.data.device_id == trigger.event.data.device_id
+                                   and wait.trigger.event.data.subtype == trigger.event.data.subtype) }}
+                  - condition: template
+                    value_template: "{{ wait.trigger is none }}"
+                  - if: "{{ led.color_inactive == 'off' }}"
+                    then:
+                      - action: light.turn_off
+                        target:
+                          entity_id: "{{ led.light }}"
+                    else:
+                      - action: light.turn_on
+                        target:
+                          entity_id: "{{ led.light }}"
+                        data:
+                          hs_color: "{{ hs_colors[led.color_inactive] }}"
+                          brightness_pct: "{{ led.brightness_inactive | int }}"
+    default:
+      # Zustandswechsel: nur die betroffene LED. Start oder Handauslösung: alle.
+      - variables:
+          changed: "{{ trigger.id | default('') }}"
+      - repeat:
+          for_each: >-
+            {% set ids = [changed] if changed.startswith('led_') else leds | map(attribute='id') | list %}
+            {% set used = leds | selectattr('light') | selectattr('id', 'in', ids) | list %}
+            {{ used | selectattr('status') | list
+               + used | rejectattr('status') | selectattr('duration', 'gt', 0) | list }}
+          sequence:
+            - variables:
+                is_active: >-
+                  {{ repeat.item.status | map('states') | reject('in', inactive_states) | list | count > 0 }}
+                color: "{{ repeat.item.color_active if is_active else repeat.item.color_inactive }}"
+                brightness: "{{ repeat.item.brightness_active if is_active else repeat.item.brightness_inactive }}"
+            - if: "{{ color == 'off' }}"
+              then:
+                - action: light.turn_off
+                  target:
+                    entity_id: "{{ repeat.item.light }}"
+              else:
+                - action: light.turn_on
+                  target:
+                    entity_id: "{{ repeat.item.light }}"
+                  data:
+                    hs_color: "{{ hs_colors[color] }}"
+                    brightness_pct: "{{ brightness | int }}"

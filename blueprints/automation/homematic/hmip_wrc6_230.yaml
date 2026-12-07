@@ -826,30 +826,44 @@ triggers:
     id: button
     event_type: hcu_integration_event
   # "to:" ohne Wert: nur echte Zustandswechsel, keine reinen Attributänderungen.
+  # "for:": Aktoren melden beim Schalten kurz an/aus/an. Erst der stabile Zustand
+  # zählt, sonst flackert die LED.
   - trigger: state
     id: led_1
     entity_id: !input status_1
     to:
+    for:
+      milliseconds: 750
   - trigger: state
     id: led_2
     entity_id: !input status_2
     to:
+    for:
+      milliseconds: 750
   - trigger: state
     id: led_3
     entity_id: !input status_3
     to:
+    for:
+      milliseconds: 750
   - trigger: state
     id: led_4
     entity_id: !input status_4
     to:
+    for:
+      milliseconds: 750
   - trigger: state
     id: led_5
     entity_id: !input status_5
     to:
+    for:
+      milliseconds: 750
   - trigger: state
     id: led_6
     entity_id: !input status_6
     to:
+    for:
+      milliseconds: 750
   # LED nach einem Verbindungsausfall neu setzen.
   - trigger: state
     id: led_1

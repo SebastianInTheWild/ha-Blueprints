@@ -15,6 +15,9 @@ Allgemeine Blueprints für Home Assistant.
 - **Tasten freischalten:** Die HCU meldet einen Tastendruck nur, wenn die Taste in der Homematic IP App als
   Auslöser einer Automatisierung vorkommt. Lege dort für jede Taste eine an (kurz und lang), notfalls mit einer
   Aktion ohne Wirkung.
+- **Direktverknüpfungen:** Ist eine Taste in der App direkt mit einem Aktor verknüpft, kommt ihr Druck nicht in Home
+  Assistant an. Entweder die Verknüpfung löschen oder sie behalten und im Blueprint nur die LED einstellen. Nicht
+  beides schalten lassen, sonst hebt sich das Umschalten auf.
 - **LEDs sichtbar machen:** Fehlen die LEDs in Home Assistant, ordne ihre Kanäle in der App einem Raum zu.
 
 ### Einstellungen pro Taste

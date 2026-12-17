@@ -5,6 +5,7 @@ Allgemeine Blueprints für Home Assistant.
 | Blueprint | Was er macht | Import |
 | --- | --- | --- |
 | **HmIP-WRC6-230** | Legt für jede der 6 Tasten des Homematic IP Wandtasters fest, was beim Drücken passiert und wie die LED der Taste leuchtet. | [![Blueprint importieren](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FSebastianInTheWild%2Fha-Blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhomematic%2Fhmip_wrc6_230.yaml) |
+| **Rollläden nach Jahreszeit** | Öffnet und schließt Rollläden je Jahreszeit, getrennt nach Mo–Fr und Sa/So, nach Uhrzeit oder Sonnenstand, mit Aussperr- und Hitzeschutz. | [![Blueprint importieren](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FSebastianInTheWild%2Fha-Blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fcover%2Frolllaeden_jahreszeiten.yaml) |
 
 ## HmIP-WRC6-230
 
@@ -35,6 +36,57 @@ Allgemeine Blueprints für Home Assistant.
 In den Entwicklerwerkzeugen unter *Ereignisse* auf `hcu_integration_event` hören und die Taste drücken. `subtype`
 ist die Nummer der Taste; der Blueprint erwartet 1 bis 6 von oben links nach unten rechts. Kommt kein Ereignis an,
 fehlt die Automatisierung in der Homematic IP App.
+
+## Rollläden nach Jahreszeit
+
+### Voraussetzungen
+
+- Home Assistant 2026.8 oder neuer (getestet mit 2026.12)
+- Integration [Jahreszeit](https://www.home-assistant.io/integrations/season/) (`sensor.season`)
+
+### Einstellungen
+
+Oben werden die Rollläden gewählt (einzeln oder per Bereich, Etage, Label). Eine Rollladen-Gruppe zählt als ein
+Rollladen; ihre Mitglieder lassen sich nicht einzeln ausnehmen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| Nie automatisch öffnen / schließen | Einzelne Rollläden vom Öffnen bzw. Schließen ausnehmen |
+| Feiertagskalender | An Tagen mit Eintrag gelten die Zeiten für Sa/So. Der Kalender darf nur freie Tage enthalten |
+
+Je Jahreszeit:
+
+| Feld | Bedeutung |
+| --- | --- |
+| Höhe beim Öffnen / Schließen | Für alle Rollläden gleich (100 % = ganz offen) |
+| Auslöser (Mo–Fr und Sa/So, Öffnen und Schließen) | Uhrzeit, Sonnenaufgang bzw. Sonnenuntergang, „Nicht öffnen“ bzw. „Nicht schließen“ |
+| Uhrzeit | Gilt beim Auslöser Uhrzeit |
+| Versatz | Gilt beim Auslöser Sonnenstand, negativ = vorher |
+
+### Frühestens / spätestens
+
+Gilt bei Zeitpunkten mit Sonnenstand und ist je Jahreszeit, Öffnen/Schließen und Mo–Fr/Sa/So einzeln einstellbar.
+Beispiel: Öffnen bei Sonnenaufgang, aber nicht vor 06:30 Uhr. `00:00` bei „frühestens“ und `23:59` bei
+„spätestens“ heißen: keine Grenze.
+
+### Aussperrschutz
+
+Je Tür ein Eintrag aus Rollladen und Türkontakt. Ist der Kontakt offen oder nicht erreichbar, fährt dieser
+Rollladen nicht nach unten. Er wird **nicht nachgeholt**, wenn die Tür später geschlossen wird. Der Schutz prüft nur
+beim Start der Fahrt: Wird die Tür während der Fahrt geöffnet, stoppt der Rollladen nicht.
+
+### Hitzeschutz
+
+Ist es wärmer als die eingestellte Temperatur und steht die Sonne im gewählten Bereich, fahren die gewählten
+Rollläden auf die Hitzeschutz-Höhe (mindestens 10 %, nie ganz zu). Verlässt die Sonne den Bereich oder wird es 2 Grad
+kühler, fahren sie wieder auf die Öffnungshöhe der Jahreszeit.
+
+- Geschlossene Rollläden bleiben zu; von Hand verstellte werden nicht wieder hochgefahren.
+- Liegt die Schließhöhe der Jahreszeit nahe der Hitzeschutz-Höhe (±3 %), wird nicht wieder hochgefahren.
+- Es gibt einen Himmelsrichtungs-Bereich pro Automation. Für eine zweite Hausseite eine zweite Automation anlegen,
+  mit anderen Rollläden.
+
+Ein verpasster Zeitpunkt (z. B. während eines Neustarts) wird nicht nachgeholt.
 
 ## Lizenz
 
